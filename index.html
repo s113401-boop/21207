@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEMENT AWAKENING：SURVIVAL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>ELEMENT AWAKENING</h1>
+    
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="game-ui">
+            <div class="stat-box">
+                <div class="stat-label">TIME LEFT</div>
+                <div id="timerDisplay" class="stat-value" style="color: #ff2e63;">60</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">LIFE</div>
+                <div id="playerHealth" class="stat-value">100</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">MANA</div>
+                <div id="playerMoney" class="stat-value">400</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">WAVE</div>
+                <div id="waveCount" class="stat-value">1</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">BEST</div>
+                <div id="bestWave" class="stat-value" style="font-size: 16px; color: #f9ed69;">0</div>
+            </div>
+            
+            <div id="skills-container">
+                <div class="skill-btn" id="skill-freeze" title="消耗 200 Mana：凍結 3 秒">❄️ FREEZE</div>
+                <div class="skill-btn" id="skill-storm" title="消耗 150 Mana：雷暴擊">⚡ STORM</div>
+            </div>
+
+            <button id="startGameButton">START GAME</button>
+        </div>
+
+        <!-- 結算視窗 -->
+        <div id="game-over-overlay">
+            <div class="game-over-content">
+                <h2>CORE COLLAPSED</h2>
+                <div class="result-box">
+                    <p>WAVES SURVIVED: <span id="finalWave">0</span></p>
+                    <p>ALL-TIME BEST: <span id="finalBest">0</span></p>
+                </div>
+                <button id="restartButton">REBOOT SYSTEM</button>
+            </div>
+        </div>
+
+        <!-- 建造選單 (圖騰化) -->
+        <div id="build-menu">
+            <div class="build-option fire" data-type="fire" style="top: 0; left: 41px;">🔥</div>
+            <div class="build-option water" data-type="water" style="top: 41px; right: 0;">💧</div>
+            <div class="build-option earth" data-type="earth" style="bottom: 0; left: 41px;">⛰️</div>
+            <div class="build-option wind" data-type="wind" style="top: 41px; left: 0;">🍃</div>
+        </div>
+
+        <div id="message-log">Ready for initiation...</div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

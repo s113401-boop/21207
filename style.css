@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #050505;
+    background-image: 
+        radial-gradient(circle at center, rgba(233, 69, 96, 0.05) 0%, transparent 70%),
+        linear-gradient(rgba(18, 18, 18, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 18, 18, 0.2) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    color: #e94560;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+h1 {
+    margin: 0 0 15px 0;
+    font-size: 32px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.8; }
+    to { opacity: 1; text-shadow: 0 0 30px rgba(233, 69, 96, 1), 0 0 10px #fff; }
+}
+
+#game-container {
+    position: relative;
+    border: 2px solid #0f3460;
+    border-radius: 20px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 1), 0 0 20px rgba(15, 52, 96, 0.5);
+    background: #101026;
+}
+
+canvas {
+    display: block;
+    border-radius: 18px;
+    cursor: crosshair;
+}
+
+#game-ui {
+    position: absolute;
+    top: 0;
+    right: -170px;
+    background: rgba(15, 52, 96, 0.7);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(78, 204, 163, 0.3);
+    width: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-box {
+    border-left: 3px solid #e94560;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 5px 10px;
+    text-align: left;
+}
+
+.stat-label {
+    font-size: 9px;
+    color: #4ecca3;
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+#skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-btn {
+    padding: 8px;
+    background: #1a1a2e;
+    border: 1px solid #e94560;
+    color: #e94560;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.skill-btn:hover {
+    background: #e94560;
+    color: #fff;
+    box-shadow: 0 0 15px #e94560;
+}
+
+#startGameButton {
+    padding: 12px;
+    background: #4ecca3;
+    color: #1a1a2e;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Game Over 視窗 */
+#game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    border-radius: 18px;
+    border: 2px solid #e94560;
+}
+
+.game-over-content h2 {
+    font-size: 48px;
+    color: #ff2e63;
+    margin: 0;
+    text-shadow: 0 0 20px #ff2e63;
+}
+
+.result-box {
+    margin: 20px 0;
+    font-size: 20px;
+    line-height: 2;
+    color: #4ecca3;
+}
+
+#restartButton {
+    padding: 15px 40px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+/* 元素選單 */
+#build-menu {
+    position: absolute;
+    display: none;
+    background: rgba(0,0,0,0.8);
+    border: 1px solid #e94560;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+}
+
+.build-option {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px; /* 調大 Emoji 的尺寸 */
+    color: #fff;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.build-option:hover { 
+    transform: scale(1.4); 
+    box-shadow: 0 0 25px currentColor;
+    z-index: 101;
+}
+
+.fire { border-color: #ff4d4d; box-shadow: inset 0 0 10px #ff4d4d; color: #ff4d4d; }
+.water { border-color: #4d94ff; box-shadow: inset 0 0 10px #4d94ff; color: #4d94ff; }
+.wind { border-color: #4dffdb; box-shadow: inset 0 0 10px #4dffdb; color: #4dffdb; }
+.earth { border-color: #ffaa4d; box-shadow: inset 0 0 10px #ffaa4d; color: #ffaa4d; }
